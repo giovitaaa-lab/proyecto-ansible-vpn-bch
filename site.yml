@@ -1,0 +1,9 @@
+---
+- name: Despliegue de topologia VPN Full-Mesh
+  hosts: routers
+  gather_facts: no
+  
+  roles:
+    - config_base
+    - ospf
+    - vpn

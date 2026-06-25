@@ -1,0 +1,8 @@
+---
+- name: Configurar proceso OSPF y anunciar redes
+  cisco.ios.ios_config:
+    lines:
+      - router-id {{ loopback_ip }}
+      - network 10.0.0.0 0.255.255.255 area 0
+      - network {{ loopback_ip }} 0.0.0.0 area 0
+    parents: router ospf 1

@@ -1,0 +1,16 @@
+---
+- name: Configurar interfaz Loopback
+  cisco.ios.ios_config:
+    lines:
+      - description Loopback Router VPN
+      - ip address {{ loopback_ip }} {{ loopback_mask }}
+    parents: interface Loopback0
+
+- name: Configurar interfaces fisicas
+  cisco.ios.ios_config:
+    lines:
+      - description {{ item.descripcion }}
+      - ip address {{ item.ip }} {{ item.mascara }}
+      - no shutdown
+    parents: interface {{ item.nombre }}
+  loop: "{{ interfaces_fisicas }}"
